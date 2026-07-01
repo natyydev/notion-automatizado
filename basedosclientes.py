@@ -14,7 +14,7 @@ def adicionar_cliente(
         },
          properties={
 
-            "Clientes": {
+            "Cliente": {
                 "title": [
                     {
                         "text": {
@@ -25,7 +25,7 @@ def adicionar_cliente(
             },
 
             "Preço": {
-                "number": preco
+                "number": float(preco)
             },
 
             "Telefone": {
@@ -60,3 +60,9 @@ def adicionar_cliente(
 
         }
     )
+
+def alterar_cliente():
+    notion.page.upgrade(
+        "CLIENTES_D8"
+    )
+    

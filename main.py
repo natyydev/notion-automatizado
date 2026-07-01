@@ -7,10 +7,10 @@ from basedosclientes import adicionar_cliente
 
 
 adicionar_cliente(
-    cliente = "Jefferson",
-    preco = 49,
-    telefone = 1198453022,
+    cliente = "Maria Fonseca",
+    preco = 79.99,
+    telefone = "11045830322",
     endereco = "Rua Marconliy ferreira",
-    visita = False,
-    local = None
+    visita = True,
+    local = "Prédios"
 )
