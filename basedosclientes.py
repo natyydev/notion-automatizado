@@ -1,5 +1,6 @@
 from config import notion, CLIENTES_D8
 
+#Adicionar clientes para o database
 def adicionar_cliente(
         cliente,
         preco,
@@ -8,13 +9,13 @@ def adicionar_cliente(
         visita,
         local
 ):
-    notion.pages.create(
+    notion.pages.create( #Criar uma nova pagina no database
         parent={
             "database_id" : CLIENTES_D8
         },
-         properties={
+         properties={ #propiedades para serem adicionadas
 
-            "Cliente": {
+            "Cliente": { #nome do cliente
                 "title": [
                     {
                         "text": {
@@ -24,11 +25,11 @@ def adicionar_cliente(
                 ]
             },
 
-            "Preço": {
+            "Preço": { #preço do plano
                 "number": float(preco)
             },
 
-            "Telefone": {
+            "Telefone": { #telefone
                 "rich_text": [
                     {
                         "text": {
@@ -38,7 +39,7 @@ def adicionar_cliente(
                 ]
             },
 
-            "Endereço": {
+            "Endereço": { #endereço
                 "rich_text": [
                     {
                         "text": {
@@ -48,11 +49,11 @@ def adicionar_cliente(
                 ]
             },
 
-            "Chamou Visita Técnica": {
+            "Chamou Visita Técnica": { #se chamou uma visita técnica
                 "checkbox": visita
             },
 
-            "Selecionar": {
+            "Selecionar": { #Região do cliente
                 "select": {
                     "name": local
                 }
@@ -61,8 +62,20 @@ def adicionar_cliente(
         }
     )
 
-def alterar_cliente():
-    notion.page.upgrade(
-        "CLIENTES_D8"
+#Filtro para pesquisar clientes
+def filtro(nome_cliente: str): #criando o filtro
+    resposta = notion.databases.query( 
+        database_id = CLIENTES_D8, #conectando o Database com o filtro
+        filter = {
+            "property": "Cliente", #pesquisando o cliente pelo nome
+            "title": {
+                "equals": nome_cliente
+            }
+        }
     )
-    
+
+    resultados = resposta.get("results", []) #pegando o resultado da função
+    if resultados: #se encontrar o cliente vai retornar (futura ultilidade de atualizar cliente e adicionar histórico)
+        return resultados[0]
+    else: #se não vai dizer que não encontrou
+        return None
